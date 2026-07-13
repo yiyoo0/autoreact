@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071014" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="音画互动" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>音画互动实验室</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="stage" aria-label="音乐可视化画布"></canvas>
+
+    <main class="shell">
+      <section class="panel control-panel" aria-label="音画控制台">
+        <div class="brand">
+          <div>
+            <p class="eyebrow">Audio Reactive Visual Studio</p>
+            <h1>音画互动实验室</h1>
+          </div>
+          <button class="icon-button" id="fullscreenButton" type="button" title="全屏">⛶</button>
+        </div>
+
+        <label class="drop-zone" for="audioFile" id="dropZone">
+          <input id="audioFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac" />
+          <span class="drop-icon">♪</span>
+          <span class="drop-title">放入一首歌</span>
+          <span class="drop-copy">支持 MP3 / WAV / M4A 等浏览器可播放格式</span>
+        </label>
+
+        <div class="track-row">
+          <button class="primary-button" id="playButton" type="button" disabled>
+            <span id="playIcon">▶</span>
+            <span id="playText">播放</span>
+          </button>
+          <div class="track-meta">
+            <strong id="trackName">等待上传音乐</strong>
+            <span id="trackTime">00:00 / 00:00</span>
+          </div>
+        </div>
+
+        <input id="seekBar" class="seek" type="range" min="0" max="1000" value="0" disabled />
+
+        <div class="meter-grid" aria-label="音乐分析指标">
+          <div class="meter">
+            <span>音量</span>
+            <i id="volumeMeter"></i>
+          </div>
+          <div class="meter">
+            <span>低频</span>
+            <i id="bassMeter"></i>
+          </div>
+          <div class="meter">
+            <span>中频</span>
+            <i id="midMeter"></i>
+          </div>
+          <div class="meter">
+            <span>高频</span>
+            <i id="trebleMeter"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel settings-panel" aria-label="视觉设置">
+        <div class="section-head">
+          <h2>画面表达</h2>
+          <button class="ghost-button" id="randomizeButton" type="button">随机</button>
+        </div>
+
+        <div class="field">
+          <label for="themePrompt">歌曲主题</label>
+          <input id="themePrompt" type="text" placeholder="例如：赛博雨夜、海边日落、古风鼓点" />
+        </div>
+
+        <div class="field two-col">
+          <label for="visualMode">视觉模式</label>
+          <select id="visualMode">
+            <option value="particles">粒子星群</option>
+            <option value="mesh">网状律动</option>
+            <option value="rings">鼓点光环</option>
+            <option value="wave">频谱波纹</option>
+            <option value="nebula">主题星云</option>
+          </select>
+        </div>
+
+        <div class="field two-col">
+          <label for="palette">色彩情绪</label>
+          <select id="palette">
+            <option value="auto">根据主题自动</option>
+            <option value="cyber">赛博霓虹</option>
+            <option value="ocean">深海冷光</option>
+            <option value="sunset">日落暖流</option>
+            <option value="forest">森林呼吸</option>
+            <option value="ink">水墨月影</option>
+          </select>
+        </div>
+
+        <div class="slider-field">
+          <label for="sensitivity">
+            <span>灵敏度</span>
+            <output id="sensitivityValue">1.25</output>
+          </label>
+          <input id="sensitivity" type="range" min="0.6" max="2.4" step="0.05" value="1.25" />
+        </div>
+
+        <div class="slider-field">
+          <label for="density">
+            <span>粒子密度</span>
+            <output id="densityValue">360</output>
+          </label>
+          <input id="density" type="range" min="120" max="720" step="20" value="360" />
+        </div>
+
+        <div class="toggle-row">
+          <label>
+            <input id="trailToggle" type="checkbox" checked />
+            <span>残影拖尾</span>
+          </label>
+          <label>
+            <input id="beatFlashToggle" type="checkbox" checked />
+            <span>鼓点闪光</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <button class="controls-toggle" id="controlsToggle" type="button" aria-expanded="true" title="显示或隐藏控制台">
+      <span id="controlsToggleIcon">✕</span>
+      <span id="controlsToggleText">隐藏面板</span>
+    </button>
+
+    <div class="immersive-controls" aria-label="沉浸播放控制">
+      <button class="immersive-button" id="immersivePlayButton" type="button" disabled>
+        <span id="immersivePlayIcon">▶</span>
+        <span id="immersivePlayText">播放</span>
+      </button>
+      <label class="immersive-button" for="audioFile">换歌</label>
+    </div>
+
+    <audio id="audio" preload="metadata" playsinline></audio>
+    <script src="./app.js"></script>
+  </body>
+</html>
